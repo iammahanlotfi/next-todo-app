@@ -1,5 +1,6 @@
 import { hashPassword } from "@/utils/auth";
 import connectDB from "@/utils/connectDB";
+import User from "@/models/User";
 
 export default async function handler(req , res) {
     if (req.method !== "POST") return;
@@ -33,5 +34,5 @@ export default async function handler(req , res) {
     console.log(newUser);
 
     res.status(201).json({ status: "success", message: "User created." });
-    
+
 }
