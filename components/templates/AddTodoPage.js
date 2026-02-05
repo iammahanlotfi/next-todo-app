@@ -1,6 +1,10 @@
 import React, { useState } from 'react'
 import { GrAddCircle } from "react-icons/gr";
 import { BsAlignStart } from "react-icons/bs";
+import { FiSettings } from "react-icons/fi";
+import { AiOutlineFileSearch } from "react-icons/ai";
+import { MdDoneAll } from "react-icons/md" 
+import RadioButton from '../elements/RadioButton';
 
 function AddTodoPage() {
     const [title , setTitle] = useState("");
@@ -17,16 +21,24 @@ function AddTodoPage() {
                 <input id='title' type='text' value={title} onChange={(e) => setTitle(e.target.value)}/>
             </div>
             <div className='add-form__input--second'>
-                <div className='todo'>
-                    <label htmlFor='todo'>
-                        <BsAlignStart/>                        
-                        Todo
-                    </label>
-                    <input type='radio' id='todo' value='todo' checked = {status==="todo"} onChange={(e) => setStatus(e.target.value)}/>
-                </div>
-            </div>
-        </div>
+                <RadioButton status={status} setStatus={setStatus} value="todo" title="Title">
+                    <BsAlignStart />
+                </RadioButton>    
 
+                <RadioButton status={status} setStatus={setStatus} value="inProgress" title="In progress">
+                    <FiSettings />
+                </RadioButton>
+
+                <RadioButton status={status} setStatus={setStatus} value="review" title="Review">
+                    <AiOutlineFileSearch/>
+                </RadioButton>
+
+                <RadioButton status={status} setStatus={setStatus} value="done" title="Done">
+                    <MdDoneAll/>
+                </RadioButton>
+            </div>
+            <button>Add</button>
+        </div>
     </div>
   )
 }
