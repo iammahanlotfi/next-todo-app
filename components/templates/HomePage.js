@@ -1,5 +1,6 @@
 import React from 'react'
 import { useEffect, useState } from "react";
+import Tasks from '../modules/Tasks';
 
 function HomePage() {
     const [todos , setTodos] = useState([]);
@@ -17,17 +18,21 @@ function HomePage() {
     <div className='home-page'>
         <div className='home-page--todo'>
             <p>Todo</p>
+            <Tasks data={todos.todo}/>
         </div>
 
              <div className='home-page--inProgress'>
             <p>In progress</p>
+            <Tasks data={todos.inProgress}/>
         </div>
 
              <div className='home-page--review'>
             <p>Review</p>
+            <Tasks data={todos.review}/>
         </div>
              <div className='home-page--done'>
             <p>Done</p>
+            <Tasks data={todos.done}/>
         </div>
     </div>
   )
