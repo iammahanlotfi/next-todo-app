@@ -39,7 +39,7 @@ function AddTodoPage() {
                 <input id='title' type='text' value={title} onChange={(e) => setTitle(e.target.value)}/>
             </div>
             <div className='add-form__input--second'>
-                <RadioButton status={status} setStatus={setStatus} value="todo" title="Title">
+                <RadioButton status={status} setStatus={setStatus} value="todo" title="Todo">
                     <BsAlignStart />
                 </RadioButton>    
 
