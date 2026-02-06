@@ -1,6 +1,7 @@
 import User from "@/models/User";
 import connectDB from "@/utils/connectDB";
-import { getSession } from "next-auth/react";
+import { getServerSession } from "next-auth";
+import { authOptions } from "./auth/[...nextauth]";
 
 export default async function handler(req , res) {
     try {
@@ -13,7 +14,8 @@ export default async function handler(req , res) {
         return;
     }
 
-    const session = await getSession({req});
+    const session = await getServerSession(req , res , authOptions);
+
     if (!session) { 
         res.status(401).json({status : "failed" , message :"You are not logged in."});
         return;
@@ -33,9 +35,11 @@ export default async function handler(req , res) {
             return;
         }
 
+        user.todos.push({title , status});
+       await user.save();
+
+        res.status(201).json({ status: "success", message: "Todo created." });
+
     }
-    user.todos.push({title , status});
-    user.save();
-    
-    res.status(201).json({ status: "success", message: "Todo created." });
+
 }

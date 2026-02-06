@@ -30,10 +30,30 @@ const authOptions = {
 
         if (!isValid) throw new Error("Username or password is incorrect.");
 
-        return { email };
+        return { 
+          id : user._id.toString(),
+          email: user.email,
+         };
       },
     }),
   ],
+    callbacks: {
+    async jwt({ token, user }) {
+      if (user) {
+        token.id = user.id;
+        token.email = user.email;
+      }
+      return token;
+    },
+
+    async session({ session, token }) {
+      session.user.id = token.id;
+      session.user.email = token.email;
+      return session;
+    },
+  },
+    secret: process.env.SECRET_KEY,
 };
 
 export default NextAuth(authOptions);
+export {authOptions};
