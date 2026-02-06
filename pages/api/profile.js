@@ -1,6 +1,8 @@
 import User from "@/models/User";
 import { verifyPassword } from "@/utils/auth";
 import connectDB from "@/utils/connectDB";
+import { authOptions } from "./auth/[...nextauth]";
+import { getServerSession } from "next-auth";
 
 export default async function handler(req , res) {
 
@@ -28,7 +30,12 @@ export default async function handler(req , res) {
 
     if (req.method === "POST") { 
 
-        const {name , lastName , password} = req.body ; 
+        const {name , lastName , password} = req.body ;
+        if  (!name || !lastName || !password) {
+            res.status(422).json({status : "failed" , message : "Invalid data."});
+            return;
+        }
+
         
         const isValid = await verifyPassword(password ,user.password);
         if (!isValid){
@@ -43,6 +50,6 @@ export default async function handler(req , res) {
         res.status(200).json({status: "success", data: { name, lastName, email: session.user.email }});
     }
 
-    
+
 
 }
