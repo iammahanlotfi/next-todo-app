@@ -48,4 +48,18 @@ export default async function handler(req , res) {
         res.status(200).json({status: "success" , data : {todos: sortedData}});
     }
 
+    else if (req.method === "PATCH") { 
+        const {id , status} = req.body;
+        
+        if (!id || !status) { 
+            res.status(422).json({status: "failed" , messgae : "Invalid data."});
+            return;
+        }
+
+        const result = await  User.updateOne({"todos._id": id} , {$set : {"todos.$.status": status}});
+        console.log(result);
+        res.status(200).json({status : "success"});
+        
+    }
+
 }
