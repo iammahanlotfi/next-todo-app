@@ -1,40 +1,147 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+https://next-todo-nn0dp69v6-iammahanlotfis-projects.vercel.app/signin
 
-## Getting Started
+# 📝 Todo App with Authentication (Next.js)
 
-First, run the development server:
+A full‑stack **Todo Application** built with **Next.js** that includes user authentication, protected routes, and complete CRUD functionality for todos. This project is designed as a practical, real‑world example suitable for portfolios and learning purposes.
+
+---
+
+## 🚀 Features
+
+### 🔐 Authentication
+
+* User authentication with **NextAuth (Credentials Provider)**
+* Secure login & logout
+* JWT‑based sessions
+* Protected pages and API routes
+
+### 👤 User Management
+
+* User registration
+* Profile completion (additional user information)
+* Fetch and display user profile data
+
+### ✅ Todo Management
+
+* Create new todos
+* Update todo status (Todo / In Progress / Review / Done)
+* Fetch todos from backend
+* Categorize & filter todos by status
+* Display todos dynamically in UI
+
+### 🎨 UI & UX
+
+* Clean and component‑based UI
+* Reusable components (e.g. RadioButton)
+* Toast notifications for actions (success / error)
+* Conditional rendering based on authentication
+
+---
+
+## 🛠️ Tech Stack
+
+* **Next.js**
+* **React**
+* **NextAuth** (Credentials Provider)
+* **MongoDB + Mongoose**
+* **JWT Authentication**
+* **React Toastify**
+* **CSS / Module Styling**
+
+---
+
+## ⚙️ Environment Variables
+
+Create a `.env.local` file in the root of the project and add:
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+NEXTAUTH_SECRET=your_secret_key
+NEXTAUTH_URL=http://localhost:3000
+```
+
+You can generate a secure secret using:
+
+```bash
+openssl rand -base64 32
+```
+
+---
+
+## ▶️ Getting Started
+
+### 1️⃣ Clone the repository
+
+```bash
+git clone https://github.com/your-username/your-repo-name.git
+cd your-repo-name
+```
+
+### 2️⃣ Install dependencies
+
+```bash
+npm install
+```
+
+### 3️⃣ Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+---
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+## 🔒 Protected Routes & APIs
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+* Home page access is restricted to authenticated users
+* API routes verify user session before processing requests
+* Unauthorized access returns `401 Unauthorized`
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 📦 Deployment
 
-To learn more about Next.js, take a look at the following resources:
+This project **cannot be deployed on GitHub Pages** due to server‑side features.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+### ✅ Recommended Deployment: **Vercel**
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+* Full support for Next.js
+* API Routes & NextAuth compatible
+* Easy environment variable setup
 
-## Deploy on Vercel
+Steps:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Push project to GitHub
+2. Import repository into **Vercel**
+3. Add environment variables
+4. Deploy 🎉
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+---
+
+## 🧠 Learning Outcomes
+
+* Implement authentication with NextAuth
+* Secure API routes in Next.js
+* Manage relational data (User → Todos)
+* Build real‑world CRUD functionality
+* Structure a scalable Next.js project
+
+---
+
+## 📌 Future Improvements
+
+* Edit & delete todos
+* Pagination & search
+* User roles (admin / user)
+* Dark mode
+* Unit & integration tests
+
+---
+
+## 👨‍💻 Author
+
+Built with ❤️ as a learning & portfolio project.
+
+If you found this project helpful, feel free to ⭐ the repository!
