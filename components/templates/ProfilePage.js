@@ -1,11 +1,25 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { CgProfile } from "react-icons/cg";
 import ProfileForm from '../modules/ProfileForm';
+import ProfileData from '../modules/ProfileData';
 
 function ProfilePage() {
     const [name , setName] = useState("");
     const [lastName , setLastName] = useState("");
     const [password , setPassword] = useState("");
+    const [data , setData] = useState(null);
+
+    const fetchProfile = async () => {
+        const res = await fetch("/api/profile") ;
+        const data = await res.json();
+        if (data.status === "success" && data.data.name && data.data.lastName) {
+            setData(data.data);
+        }
+    }
+
+    useEffect(() => {
+        fetchProfile();
+    } , []);
 
     const submitHandler = async() => {
         const res = await fetch("/api/profile" , {
@@ -26,7 +40,7 @@ function ProfilePage() {
             <CgProfile/>
             Profile
         </h2>
-        <ProfileForm name = {name} lastName = {lastName} password = {password} setName = {setName} setLastName = {setLastName} setPassword = {setPassword} submitHandler = {submitHandler} />
+        {data ? (<ProfileData data={data} />): (<ProfileForm name = {name} lastName = {lastName} password = {password} setName = {setName} setLastName = {setLastName} setPassword = {setPassword} submitHandler = {submitHandler} />)}
     </div>
   )
 }
