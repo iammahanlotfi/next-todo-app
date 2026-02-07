@@ -1,14 +1,24 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import Link from "next/link";
 import { VscListSelection } from "react-icons/vsc";
 import { BiMessageSquareAdd } from "react-icons/bi";
 import { RxDashboard } from "react-icons/rx";
+import { signOut, useSession } from 'next-auth/react';
+import { FiLogOut } from 'react-icons/fi'; 
 
 function Layout({children}) {
+   
+    const {status} = useSession();
+
+    const logOutHandler =() => {
+        signOut();
+    }
+
   return (
     <div className='container'>
         <header>
             <p>Mahan Lotfi Todo App</p>
+            {status === "authenticated" ? (<button onClick={logOutHandler}>Logout <FiLogOut/></button>) : ""}
         </header>
         
         <div className='container--main'>
